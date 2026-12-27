@@ -9,6 +9,9 @@ external interview notebooks, or library source distributions are vendored.
   checkpoint remain subject to their own published licenses. The optional
   root requirements.txt lists unpinned recipe dependencies; it is not a
   reproducible lockfile or a requirement for the core lab.
+- The optional local-model pilot uses independently installed llama.cpp (MIT)
+  and Qwen2.5-1.5B-Instruct-GGUF (Apache-2.0). Neither server binaries nor model
+  weights are included. See [pilot reproduction](reliability-lab/LOCAL_MODEL_PILOT.md).
 - The README catalogs and links to external libraries, documentation, projects
   and interview notes; links do not relicense the linked material.
 - Python and GitHub Actions are dependencies or tools, not part of the

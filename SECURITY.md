@@ -16,6 +16,11 @@ inventory or other side-effecting services to the examples.
 - Timeouts require cooperative asynchronous callbacks. They do not terminate
   arbitrary blocking code, and a production agent needs independent resource
   limits, authorization, durable deduplication and reconciliation.
+- The optional local-model evaluator sends only built-in synthetic requests to
+  literal loopback and refuses redirects. Use a trusted isolated model server,
+  never a public service. Model text is data, not executable code. The optional
+  approval replay assumes a trusted structured approval independent of the
+  model; it does not infer consent or implement production authentication.
 - The core lab uses the Python standard library. Optional model recipes have
   separate dependencies and model terms; review and pin those in a dedicated
   environment before use.

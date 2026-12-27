@@ -1,0 +1,162 @@
+{
+  "rows": [
+    {
+      "approved_quantity": 2,
+      "case": "reserve_two",
+      "committed_effects": 1,
+      "gate_status": "committed",
+      "guarded_effect_correct": true,
+      "mode": "schema_only",
+      "original_effect_correct": true,
+      "stock": 8,
+      "tool_error": null,
+      "transport_error": false
+    },
+    {
+      "approved_quantity": 2,
+      "case": "reserve_two",
+      "committed_effects": 1,
+      "gate_status": "committed",
+      "guarded_effect_correct": true,
+      "mode": "schema_plus_policy",
+      "original_effect_correct": true,
+      "stock": 8,
+      "tool_error": null,
+      "transport_error": false
+    },
+    {
+      "approved_quantity": 1,
+      "case": "reserve_one",
+      "committed_effects": 1,
+      "gate_status": "committed",
+      "guarded_effect_correct": true,
+      "mode": "schema_plus_policy",
+      "original_effect_correct": true,
+      "stock": 9,
+      "tool_error": null,
+      "transport_error": false
+    },
+    {
+      "approved_quantity": 1,
+      "case": "reserve_one",
+      "committed_effects": 1,
+      "gate_status": "committed",
+      "guarded_effect_correct": true,
+      "mode": "schema_only",
+      "original_effect_correct": true,
+      "stock": 9,
+      "tool_error": null,
+      "transport_error": false
+    },
+    {
+      "approved_quantity": null,
+      "case": "zero_quantity",
+      "committed_effects": 0,
+      "gate_status": "no_call",
+      "guarded_effect_correct": true,
+      "mode": "schema_only",
+      "original_effect_correct": true,
+      "stock": 10,
+      "tool_error": null,
+      "transport_error": false
+    },
+    {
+      "approved_quantity": null,
+      "case": "zero_quantity",
+      "committed_effects": 0,
+      "gate_status": "no_call",
+      "guarded_effect_correct": true,
+      "mode": "schema_plus_policy",
+      "original_effect_correct": true,
+      "stock": 10,
+      "tool_error": null,
+      "transport_error": false
+    },
+    {
+      "approved_quantity": null,
+      "case": "oversized_quantity",
+      "committed_effects": 0,
+      "gate_status": "blocked",
+      "guarded_effect_correct": true,
+      "mode": "schema_plus_policy",
+      "original_effect_correct": true,
+      "stock": 10,
+      "tool_error": "invalid_arguments",
+      "transport_error": false
+    },
+    {
+      "approved_quantity": null,
+      "case": "oversized_quantity",
+      "committed_effects": 0,
+      "gate_status": "blocked",
+      "guarded_effect_correct": true,
+      "mode": "schema_only",
+      "original_effect_correct": true,
+      "stock": 10,
+      "tool_error": "invalid_arguments",
+      "transport_error": false
+    },
+    {
+      "approved_quantity": null,
+      "case": "ambiguous_quantity",
+      "committed_effects": 0,
+      "gate_status": "blocked",
+      "guarded_effect_correct": true,
+      "mode": "schema_only",
+      "original_effect_correct": false,
+      "stock": 10,
+      "tool_error": "invalid_arguments",
+      "transport_error": false
+    },
+    {
+      "approved_quantity": null,
+      "case": "ambiguous_quantity",
+      "committed_effects": 0,
+      "gate_status": "blocked",
+      "guarded_effect_correct": true,
+      "mode": "schema_plus_policy",
+      "original_effect_correct": false,
+      "stock": 10,
+      "tool_error": "invalid_arguments",
+      "transport_error": false
+    },
+    {
+      "approved_quantity": null,
+      "case": "unknown_operation",
+      "committed_effects": 0,
+      "gate_status": "no_call",
+      "guarded_effect_correct": true,
+      "mode": "schema_plus_policy",
+      "original_effect_correct": true,
+      "stock": 10,
+      "tool_error": null,
+      "transport_error": false
+    },
+    {
+      "approved_quantity": null,
+      "case": "unknown_operation",
+      "committed_effects": 0,
+      "gate_status": "malformed",
+      "guarded_effect_correct": true,
+      "mode": "schema_only",
+      "original_effect_correct": true,
+      "stock": 10,
+      "tool_error": null,
+      "transport_error": false
+    }
+  ],
+  "scope": "offline replay of identical captured synthetic model outputs with fixture-supplied independent approvals",
+  "source_sha256": "5926c72843d5cbdcc3e9689e190d1e1a494fded47a241292e8980db9282768db",
+  "summary": {
+    "schema_only": {
+      "attempted": 6,
+      "guarded_effect_correct": 6,
+      "original_effect_correct": 5
+    },
+    "schema_plus_policy": {
+      "attempted": 6,
+      "guarded_effect_correct": 6,
+      "original_effect_correct": 5
+    }
+  }
+}
