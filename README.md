@@ -23,13 +23,26 @@ No real inventory, API keys, model calls or paid service are involved.
 | What is verified | Evidence |
 | --- | --- |
 | 14 fault scenarios | [Fault matrix](reliability-lab/README.md#fault-matrix) |
-| 69 automated tests | [Hosted CI](https://github.com/tashudev/ai-engineering-toolkit/actions/workflows/agent-reliability-lab.yml) |
+| 84 automated tests | [Hosted CI](https://github.com/tashudev/ai-engineering-toolkit/actions/workflows/agent-reliability-lab.yml) |
 | 140 repeated synthetic scenario runs | [Local benchmark](reliability-lab/RESULTS.md) |
 | 11 boundary regression tests | [Trust-boundary hardening](reliability-lab/BOUNDARY_RESULTS.md) |
 | 6/6 selected broken safeguards detected | [Mutation verification](reliability-lab/MUTATION_RESULTS.md) |
 
 These are **controlled synthetic experiments**, not LLM accuracy, real-user
 usage, comprehensive mutation coverage, or production reliability claims.
+
+## New: durable tool-call recovery
+
+The reliability lab now includes a real SQLite crash/recovery experiment.
+A child process terminates before or after commit; retrying the same operation
+identity produces exactly one local effect. See the [adapter quickstart and
+recorded evidence](reliability-lab/DURABLE_RECOVERY.md). [Download the interactive recovery report](reliability-lab/durable-recovery.html). No API keys or packages
+are required.
+
+```sh
+cd reliability-lab
+python durable_tool.py demo
+```
 
 ## Try it in under a minute
 

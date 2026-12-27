@@ -13,7 +13,7 @@ evaluation specified below. Hosted-provider results remain unverified.
 
 ## Current evidence
 
-- 14 deterministic fault scenarios and 69 automated tests (including the local pilot adapter and offline evidence verifier).
+- 14 deterministic fault scenarios and 78 automated tests (including the local pilot adapter, offline evidence verifier, and durable recovery experiment/report).
 - 140 scenario runs (14 × 10) satisfying the configured invariants.
 - Six deliberately broken implementations detected by the existing targeted
   regression assertions. Each was evaluated after verifying that the unchanged
@@ -65,7 +65,8 @@ not a claimed win.
 ## Milestones and public deliverables
 
 1. **Offline foundation (implemented):** dependency-free fault fixtures, replay,
-   test oracle, selected mutation sensitivity checks.
+   test oracle, selected mutation sensitivity checks, and an independent SQLite
+   crash-recovery reference adapter.
 2. **Local model boundary (implemented):** optional loopback-only text completion
    adapter, bounded requests, strict action parsing, provider-free contract tests.
 3. **Pilot:** record and verify six paired one-step synthetic cases. Expand to

@@ -25,6 +25,10 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest -v
+      - run: python durable_tool.py demo > "$RUNNER_TEMP/durable-recovery.json"
+      - run: cmp durable-recovery.json "$RUNNER_TEMP/durable-recovery.json"
+      - run: python durable_report.py "$RUNNER_TEMP/durable-recovery.json" "$RUNNER_TEMP/durable-recovery.html"
+      - run: cmp durable-recovery.html "$RUNNER_TEMP/durable-recovery.html"
       - run: python agentlab.py
       - run: python demo.py --export "$RUNNER_TEMP/replay.html"
       - run: cmp replay.html "$RUNNER_TEMP/replay.html"
