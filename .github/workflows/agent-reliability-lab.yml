@@ -35,3 +35,6 @@ jobs:
       - run: python benchmark.py --repeat 10
       - run: python mutation_check.py --json --html "$RUNNER_TEMP/mutation-report.html"
       - run: cmp mutation-report.html "$RUNNER_TEMP/mutation-report.html"
+      - run: python local_model_eval.py --verify-report local-model-pilot.json
+      - run: python authorization_replay.py local-model-pilot.json --out "$RUNNER_TEMP/authorization-replay.json"
+      - run: cmp authorization-replay.json "$RUNNER_TEMP/authorization-replay.json"

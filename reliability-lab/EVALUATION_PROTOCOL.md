@@ -7,12 +7,13 @@ invariant when an operation succeeds but its acknowledgement fails? Can
 deterministic mechanisms reduce unsafe behavior without needing a larger model?
 
 The existing offline lab isolates orchestration faults independently of model
-quality. The next research phase is a proposed provider-backed evaluation;
-no live-model results are claimed.
+quality. A separate [local-model one-step pilot](LOCAL_MODEL_PILOT.md) exercises model
+outputs through the same fixture engine; it is not the multistep fault
+evaluation specified below. Hosted-provider results remain unverified.
 
 ## Current evidence
 
-- 14 deterministic fixture scenarios and 62 automated tests. This includes seven durable SQLite adapter tests, including real process termination and retry.
+- 14 deterministic fault scenarios and 78 automated tests (including the local pilot adapter, offline evidence verifier, and durable recovery experiment/report).
 - 140 scenario runs (14 × 10) satisfying the configured invariants.
 - Six deliberately broken implementations detected by the existing targeted
   regression assertions. Each was evaluated after verifying that the unchanged
@@ -66,10 +67,11 @@ not a claimed win.
 1. **Offline foundation (implemented):** dependency-free fault fixtures, replay,
    test oracle, selected mutation sensitivity checks, and an independent SQLite
    crash-recovery reference adapter.
-2. **Provider boundary (planned):** opt-in adapter, strict tool schemas, explicit
-   cost and request budgets, provider-free contract tests.
-3. **Pilot (planned):** execute a small fixed subset with real models, publish
-   the raw redacted records, observed usage and cost.
+2. **Local model boundary (implemented):** optional loopback-only text completion
+   adapter, bounded requests, strict action parsing, provider-free contract tests.
+3. **Pilot:** record and verify six paired one-step synthetic cases. Expand to
+   repeated multistep and real-world-representative evaluation only after the
+   first local measurement.
 4. **Comparative evaluation (planned):** expand the sample, publish reproducible
    commands and a technical report including negative results and limitations.
 
