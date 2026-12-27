@@ -6,7 +6,9 @@ external interview notebooks, or library source distributions are vendored.
 
 - The sentiment recipe calls Hugging Face Transformers and downloads the
   DistilBERT SST-2 checkpoint from the Hub when run. Those dependencies and
-  checkpoint remain subject to their own published licenses.
+  checkpoint remain subject to their own published licenses. The optional
+  root requirements.txt lists unpinned recipe dependencies; it is not a
+  reproducible lockfile or a requirement for the core lab.
 - The README catalogs and links to external libraries, documentation, projects
   and interview notes; links do not relicense the linked material.
 - Python and GitHub Actions are dependencies or tools, not part of the
