@@ -31,3 +31,19 @@ no API key.
 New provider integration proposals should follow the
 [evaluation protocol](reliability-lab/EVALUATION_PROTOCOL.md). Do not require
 paid services to run the core suite.
+
+## Starter contributions
+
+Choose a small task that provides useful evidence rather than a cosmetic PR.
+
+| Task | What to demonstrate |
+| --- | --- |
+| Reproduce a fault on your platform | Run `python quickcheck.py --scenario lost_ack --scenario conflict --json`; include Python and OS version, observed output, and any discrepancy. |
+| Add a synthetic regression fixture | Choose a concrete agent/tool failure not already covered by the [fault matrix](reliability-lab/README.md#fault-matrix). Add assertions for attempts, committed effects, errors, and state; demonstrate failure before the fix and pass afterward. |
+| Extend a mutation check | Break a new safeguard in a temporary copy, identify the precise assertion it violates, and show the unchanged baseline still passes. Never claim broad coverage from selected mutations. |
+
+Run `python -m unittest test_quickcheck -v` for the six CLI regressions,
+and `python -m unittest -v` before requesting review. The core suite needs
+no external model, credentials, dependency downloads or paid service.
+If you are testing a real model, keep provider-backed evidence separate
+from the offline scenarios and document model version and configuration.
