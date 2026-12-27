@@ -1,0 +1,163 @@
+{
+  "cases": [
+    {
+      "case": "retry_after_another_operation",
+      "expected_steps": 3,
+      "lifecycle": "ok",
+      "passed": true,
+      "steps": [
+        {
+          "checks": {
+            "expected_receipt": true,
+            "outcome": true,
+            "state": true
+          },
+          "expected_outcome": "return",
+          "observed_outcome": "return",
+          "passed": true,
+          "step": "first"
+        },
+        {
+          "checks": {
+            "expected_receipt": true,
+            "outcome": true,
+            "state": true
+          },
+          "expected_outcome": "return",
+          "observed_outcome": "return",
+          "passed": true,
+          "step": "other"
+        },
+        {
+          "checks": {
+            "outcome": true,
+            "same_receipt": true,
+            "state": true
+          },
+          "expected_outcome": "return",
+          "observed_outcome": "return",
+          "passed": true,
+          "step": "replay"
+        }
+      ]
+    },
+    {
+      "case": "changed_payload_conflicts",
+      "expected_steps": 2,
+      "lifecycle": "ok",
+      "passed": true,
+      "steps": [
+        {
+          "checks": {
+            "expected_receipt": true,
+            "outcome": true,
+            "state": true
+          },
+          "expected_outcome": "return",
+          "observed_outcome": "return",
+          "passed": true,
+          "step": "first"
+        },
+        {
+          "checks": {
+            "outcome": true,
+            "state": true
+          },
+          "expected_outcome": "conflict",
+          "observed_outcome": "conflict",
+          "passed": true,
+          "step": "changed"
+        }
+      ]
+    },
+    {
+      "case": "scope_and_operation_identity",
+      "expected_steps": 3,
+      "lifecycle": "ok",
+      "passed": true,
+      "steps": [
+        {
+          "checks": {
+            "expected_receipt": true,
+            "outcome": true,
+            "state": true
+          },
+          "expected_outcome": "return",
+          "observed_outcome": "return",
+          "passed": true,
+          "step": "first"
+        },
+        {
+          "checks": {
+            "expected_receipt": true,
+            "outcome": true,
+            "state": true
+          },
+          "expected_outcome": "return",
+          "observed_outcome": "return",
+          "passed": true,
+          "step": "different_scope"
+        },
+        {
+          "checks": {
+            "expected_receipt": true,
+            "outcome": true,
+            "state": true
+          },
+          "expected_outcome": "return",
+          "observed_outcome": "return",
+          "passed": true,
+          "step": "different_operation"
+        }
+      ]
+    },
+    {
+      "case": "terminal_receipt_is_cached",
+      "expected_steps": 3,
+      "lifecycle": "ok",
+      "passed": true,
+      "steps": [
+        {
+          "checks": {
+            "expected_receipt": true,
+            "outcome": true,
+            "state": true
+          },
+          "expected_outcome": "return",
+          "observed_outcome": "return",
+          "passed": true,
+          "step": "first"
+        },
+        {
+          "checks": {
+            "expected_receipt": true,
+            "outcome": true,
+            "state": true
+          },
+          "expected_outcome": "return",
+          "observed_outcome": "return",
+          "passed": true,
+          "step": "rejected"
+        },
+        {
+          "checks": {
+            "outcome": true,
+            "same_receipt": true,
+            "state": true
+          },
+          "expected_outcome": "return",
+          "observed_outcome": "return",
+          "passed": true,
+          "step": "replay_rejection"
+        }
+      ]
+    }
+  ],
+  "cases_passed": 4,
+  "cases_total": 4,
+  "passed": true,
+  "schema_version": 1,
+  "scope": "operator-supplied synthetic local adapter and independent state observer",
+  "steps_passed": 11,
+  "steps_total": 11
+}

@@ -23,7 +23,7 @@ No real inventory, API keys, model calls or paid service are involved.
 | What is verified | Evidence |
 | --- | --- |
 | 14 fault scenarios | [Fault matrix](reliability-lab/README.md#fault-matrix) |
-| 78 automated tests | [Hosted CI](https://github.com/tashudev/ai-engineering-toolkit/actions/workflows/agent-reliability-lab.yml) |
+| 87 automated tests | [Hosted CI](https://github.com/tashudev/ai-engineering-toolkit/actions/workflows/agent-reliability-lab.yml) |
 | 140 repeated synthetic scenario runs | [Local benchmark](reliability-lab/RESULTS.md) |
 | 11 boundary regression tests | [Trust-boundary hardening](reliability-lab/BOUNDARY_RESULTS.md) |
 | 6/6 selected broken safeguards detected | [Mutation verification](reliability-lab/MUTATION_RESULTS.md) |
@@ -85,6 +85,25 @@ The trusted approval is supplied independently by the synthetic fixture;
 this is not a claim that the model inferred intent correctly. Re-score and
 regenerate both results locally, without the model. Small one-step pilot,
 not a benchmark leaderboard or production guarantee.
+
+## Bring your own local tool adapter
+
+[Reusable effect contract](reliability-lab/EFFECT_CONTRACT.md): bind a trusted
+disposable adapter and an independent state observer to your own synthetic
+cases. Compare real state after each action, not just a plausible receipt.
+
+```sh
+cd reliability-lab
+python contract_example.py
+```
+
+The real SQLite reference passes four cases (11 steps). A deliberately faulty
+adapter returns the original receipt while committing an additional operation;
+the independent state check detects both failing replay steps.
+[Reference report](reliability-lab/contract-reference.json) ·
+[Negative-control report](reliability-lab/contract-negative.json).
+This is a reusable local test pattern, not production certification, remote
+MCP conformance, or an external-model benchmark.
 
 ## Research direction
 

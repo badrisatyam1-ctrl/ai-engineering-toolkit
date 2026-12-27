@@ -26,7 +26,7 @@ The server binds IPv4 loopback only, serves the workbench, and exposes GET /api/
 ~~~bash
 cd reliability-lab
 python agentlab.py                    # 14 JSON scenario records
-python -m unittest -v                 # 78 tests, including local-model pilot and durable recovery
+python -m unittest -v                 # 87 tests, including model, recovery and adapter contract checks
 python benchmark.py --repeat 10        # 140 repeated scenario runs
 python mutation_check.py --html mutation-report.html # 6 deliberately broken safeguards and visual evidence
 ~~~
@@ -41,6 +41,14 @@ It demonstrates a fictional local reservation is applied once after either rollb
 commit followed by process exit, using the same caller-owned operation ID. Run
 `python durable_tool.py demo`. This is an independent adapter example, not a
 replacement for the scripted Agent or a distributed exactly-once guarantee.
+
+## Reusable effect contract for local adapters
+
+[Bring your own trusted disposable adapter](EFFECT_CONTRACT.md) and its
+independent state observer. Run `python contract_example.py` for the real
+SQLite reference, or `python contract_example.py --negative-control` to see
+the same receipt **fail** the state check; that command must exit 1.
+The report omits raw payloads, receipt/state values, and exception messages.
 
 ## Are the tests sensitive to actual bugs?
 

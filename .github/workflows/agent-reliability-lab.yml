@@ -38,3 +38,13 @@ jobs:
       - run: python local_model_eval.py --verify-report local-model-pilot.json
       - run: python authorization_replay.py local-model-pilot.json --out "$RUNNER_TEMP/authorization-replay.json"
       - run: cmp authorization-replay.json "$RUNNER_TEMP/authorization-replay.json"
+      - run: python contract_example.py > "$RUNNER_TEMP/contract-reference.json"
+      - run: cmp contract-reference.json "$RUNNER_TEMP/contract-reference.json"
+      - run: |
+          if python contract_example.py --negative-control > "$RUNNER_TEMP/contract-negative.json"; then
+            echo "Negative control unexpectedly passed"
+            exit 1
+          else
+            test "$?" -eq 1
+          fi
+      - run: cmp contract-negative.json "$RUNNER_TEMP/contract-negative.json"
