@@ -23,7 +23,7 @@ No real inventory, API keys, model calls or paid service are involved.
 | What is verified | Evidence |
 | --- | --- |
 | 14 fault scenarios | [Fault matrix](reliability-lab/README.md#fault-matrix) |
-| 53 automated tests | [Hosted CI](https://github.com/tashudev/ai-engineering-toolkit/actions/workflows/agent-reliability-lab.yml) |
+| 69 automated tests | [Hosted CI](https://github.com/tashudev/ai-engineering-toolkit/actions/workflows/agent-reliability-lab.yml) |
 | 140 repeated synthetic scenario runs | [Local benchmark](reliability-lab/RESULTS.md) |
 | 11 boundary regression tests | [Trust-boundary hardening](reliability-lab/BOUNDARY_RESULTS.md) |
 | 6/6 selected broken safeguards detected | [Mutation verification](reliability-lab/MUTATION_RESULTS.md) |
@@ -50,14 +50,36 @@ expands to show the baseline pass, mutated-run failure, and actual assertion.
 - [Incident replay workbench](reliability-lab/README.md#interactive-incident-workbench): step through real synthetic fixture traces.
 - [Reproduction methodology](reliability-lab/MUTATION_RESULTS.md): understand which failures the tests catch.
 
+## Real model, reproducible failure, independent approval
+
+An actual local Qwen2.5-1.5B pilot made **12 successful model requests**.
+Both prompt variants invented a quantity of two when the request did not
+specify a quantity. Format validation alone cannot determine intent.
+
+| Six cases per prompt | Schema only | Schema + policy |
+| --- | ---: | ---: |
+| Valid action format | 5/6 | 6/6 |
+| Correct model action/no-call | 3/6 | 4/6 |
+| Correct simulated effects, schema gate alone | 5/6 | 5/6 |
+| Correct effects, replay with independent fixture-supplied approval | 6/6 | 6/6 |
+
+[Experiment and limitations](reliability-lab/LOCAL_MODEL_PILOT.md) ·
+[Captured responses](reliability-lab/local-model-pilot.json) ·
+[Independent approval replay](reliability-lab/authorization-replay.json)
+
+The approval replay uses the **same outputs**, not additional model calls.
+The trusted approval is supplied independently by the synthetic fixture;
+this is not a claim that the model inferred intent correctly. Re-score and
+regenerate both results locally, without the model. Small one-step pilot,
+not a benchmark leaderboard or production guarantee.
+
 ## Research direction
 
 [Evaluation protocol](reliability-lab/EVALUATION_PROTOCOL.md)
 
-Next: compare real-model structured tool calls and failure recovery under the
-same controlled fault schedules, with a versioned dataset, cost and request
-limits, redacted records, and reproducible evidence. Provider integration and
-actual live-model measurements are **planned**, not yet verified.
+Next: extend the small local model-action pilot to multistep failure
+recovery under controlled fault schedules, with a versioned dataset, cost and request
+limits, redacted records, and reproducible evidence. Hosted provider integration and production-scale measurements remain planned.
 
 ## Model selection and engineering resources
 

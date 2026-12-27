@@ -26,7 +26,7 @@ The server binds IPv4 loopback only, serves the workbench, and exposes GET /api/
 ~~~bash
 cd reliability-lab
 python agentlab.py                    # 14 JSON scenario records
-python -m unittest -v                 # 53 tests (core, boundaries, replay/API, mutation harness and report)
+python -m unittest -v                 # 69 tests (core, boundaries, replay/API, mutation harness and local-model pilot)
 python benchmark.py --repeat 10        # 140 repeated scenario runs
 python mutation_check.py --html mutation-report.html # 6 deliberately broken safeguards and visual evidence
 ~~~
@@ -40,6 +40,14 @@ The demo prints outcomes, handler attempts, committed effects, cancellation obse
 The [mutation check](MUTATION_RESULTS.md) verifies targeted tests on the unchanged implementation before deliberately breaking safeguards in temporary copies. A syntax error or test harness failure does not count as detecting a bug. The six mutations include disabled deduplication, ignored ID conflicts, unsafe retries, unstable retry keys, skipped validation, and an incorrect retry-budget condition.
 
 [Evaluation protocol](EVALUATION_PROTOCOL.md) documents the proposed next phase using real model responses. No hosted model performance is claimed.
+
+## Optional local-model pilot
+
+[Run and re-score a paired experiment](LOCAL_MODEL_PILOT.md). One local model
+response is tested through the same offline fixture engine. The actual pilot
+found invented quantities despite a valid schema; an independent
+fixture-supplied approval blocked those effects in offline replay. The unit tests
+use synthetic transport fixtures; no model server is needed for CI.
 
 ## Architecture
 
