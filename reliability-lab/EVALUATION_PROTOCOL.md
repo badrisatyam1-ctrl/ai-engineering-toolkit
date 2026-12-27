@@ -12,7 +12,7 @@ no live-model results are claimed.
 
 ## Current evidence
 
-- 14 deterministic fixture scenarios and 42 automated tests.
+- 14 deterministic fixture scenarios and 62 automated tests. This includes seven durable SQLite adapter tests, including real process termination and retry.
 - 140 scenario runs (14 × 10) satisfying the configured invariants.
 - Six deliberately broken implementations detected by the existing targeted
   regression assertions. Each was evaluated after verifying that the unchanged
@@ -64,7 +64,8 @@ not a claimed win.
 ## Milestones and public deliverables
 
 1. **Offline foundation (implemented):** dependency-free fault fixtures, replay,
-   test oracle, selected mutation sensitivity checks.
+   test oracle, selected mutation sensitivity checks, and an independent SQLite
+   crash-recovery reference adapter.
 2. **Provider boundary (planned):** opt-in adapter, strict tool schemas, explicit
    cost and request budgets, provider-free contract tests.
 3. **Pilot (planned):** execute a small fixed subset with real models, publish

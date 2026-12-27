@@ -1,0 +1,39 @@
+{
+  "cases": {
+    "after_commit": {
+      "after_interruption": {
+        "effects": 1,
+        "receipts": 1,
+        "stock": 8
+      },
+      "child_exit": 72,
+      "final": {
+        "effects": 1,
+        "receipts": 1,
+        "stock": 8
+      },
+      "retry_receipt": {
+        "remaining": 8,
+        "reserved": 2
+      }
+    },
+    "before_commit": {
+      "after_interruption": {
+        "effects": 0,
+        "receipts": 0,
+        "stock": 10
+      },
+      "child_exit": 71,
+      "final": {
+        "effects": 1,
+        "receipts": 1,
+        "stock": 8
+      },
+      "retry_receipt": {
+        "remaining": 8,
+        "reserved": 2
+      }
+    }
+  },
+  "experiment": "actual subprocess termination and SQLite transaction recovery; fictional inventory"
+}
