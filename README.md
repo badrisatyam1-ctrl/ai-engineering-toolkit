@@ -23,8 +23,9 @@ No real inventory, API keys, model calls or paid service are involved.
 | What is verified | Evidence |
 | --- | --- |
 | 14 fault scenarios | [Fault matrix](reliability-lab/README.md#fault-matrix) |
-| 42 automated tests | [Hosted CI](https://github.com/tashudev/ai-engineering-toolkit/actions/workflows/agent-reliability-lab.yml) |
+| 53 automated tests | [Hosted CI](https://github.com/tashudev/ai-engineering-toolkit/actions/workflows/agent-reliability-lab.yml) |
 | 140 repeated synthetic scenario runs | [Local benchmark](reliability-lab/RESULTS.md) |
+| 11 boundary regression tests | [Trust-boundary hardening](reliability-lab/BOUNDARY_RESULTS.md) |
 | 6/6 selected broken safeguards detected | [Mutation verification](reliability-lab/MUTATION_RESULTS.md) |
 
 These are **controlled synthetic experiments**, not LLM accuracy, real-user
@@ -76,6 +77,12 @@ pick a small baseline and test it before building a larger project.
 
 See the [full library catalog](HANDBOOK.md#hugging-face-engineering-library-map)
 for official references and task recipes.
+
+## Security and citation
+
+- [Threat model and responsible reporting](SECURITY.md): this is an offline educational lab, not a production security boundary.
+- [Cite the project](CITATION.cff) in reproducible engineering experiments.
+- [Boundary regression evidence](reliability-lab/BOUNDARY_RESULTS.md) explains why assigning one idempotency key to changing arguments is unsafe.
 
 ## Contribute
 

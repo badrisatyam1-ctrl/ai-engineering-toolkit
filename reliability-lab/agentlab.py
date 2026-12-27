@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import math
 import uuid
 from dataclasses import dataclass, field
 from typing import Any, Awaitable, Callable
@@ -27,8 +28,34 @@ class TransientError(RuntimeError):
     """Only this explicit transient error and deadlines are retryable."""
 
 
+def _validate_json(value: Any) -> None:
+    """Reject Python-only values before canonicalization can silently coerce them."""
+    kind = type(value)
+    if value is None or kind in (str, bool, int):
+        return
+    if kind is float and math.isfinite(value):
+        return
+    if kind is list:
+        for item in value:
+            _validate_json(item)
+        return
+    if kind is dict:
+        for key, item in value.items():
+            if type(key) is not str:
+                raise ValueError("JSON object keys must be strings")
+            _validate_json(item)
+        return
+    raise ValueError("not a JSON value")
+
+
 def canonical(value: Any) -> str:
+    _validate_json(value)
     return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def snapshot(value: Any) -> Any:
+    """Detach JSON values at each transport/handler boundary."""
+    return json.loads(canonical(value))
 
 
 def parse_action(raw: Any) -> Json:
@@ -39,7 +66,7 @@ def parse_action(raw: Any) -> Json:
             raise ProtocolError("invalid_final")
         if not raw["text"] or len(raw["text"]) > 4096:
             raise ProtocolError("invalid_final")
-        return raw
+        return snapshot(raw)
     if set(raw) != {"type", "id", "tool", "arguments"} or raw.get("type") != "call":
         raise ProtocolError("invalid_action")
     if not all(isinstance(raw[k], str) and 0 < len(raw[k]) <= 128 for k in ("id", "tool")):
@@ -51,7 +78,7 @@ def parse_action(raw: Any) -> Json:
             raise ProtocolError("arguments_too_large")
     except (TypeError, ValueError, OverflowError, RecursionError) as exc:
         raise ProtocolError("invalid_arguments") from exc
-    return raw
+    return snapshot(raw)
 
 
 @dataclass(frozen=True)
@@ -63,10 +90,18 @@ class Policy:
     retry_delay: float = 0
 
     def __post_init__(self) -> None:
+        for value in (self.model_timeout, self.tool_timeout, self.retry_delay):
+            try:
+                finite = type(value) in (int, float) and math.isfinite(value)
+            except OverflowError:
+                finite = False
+            if not finite:
+                raise ValueError("timeouts and delay must be finite numbers")
         if min(self.model_timeout, self.tool_timeout) <= 0 or self.retry_delay < 0:
             raise ValueError("timeouts must be positive, delay nonnegative")
-        if self.max_turns < 1 or self.max_attempts < 1:
-            raise ValueError("limits must be positive")
+        if any(type(value) is not int or value < 1
+               for value in (self.max_turns, self.max_attempts)):
+            raise ValueError("limits must be positive integers")
 
 
 @dataclass(frozen=True)
@@ -133,7 +168,7 @@ class Agent:
 
         for turn in range(1, self.policy.max_turns + 1):
             try:
-                raw = await asyncio.wait_for(model.next(observations), self.policy.model_timeout)
+                raw = await asyncio.wait_for(model.next(snapshot(observations)), self.policy.model_timeout)
                 action = parse_action(raw)
             except TimeoutError:
                 event("model_timeout")
@@ -156,7 +191,7 @@ class Agent:
                 if previous != fingerprint:
                     event("id_conflict")
                     return outcome("id_conflict", turn)
-                observations.append({"id": call_id, **result})
+                observations.append({"id": call_id, **snapshot(result)})
                 event("call_replay")
                 continue
 
@@ -164,18 +199,24 @@ class Agent:
             if tool is None:
                 event("unknown_tool")
                 result = {"ok": False, "error": "unknown_tool"}
-            elif not tool.validate(args):
-                event("invalid_tool_arguments")
-                result = {"ok": False, "error": "invalid_arguments"}
             else:
-                # Key is stable over retries but isolated to this run and call.
-                # Production needs persisted session identities across restarts.
-                key = hashlib.sha256(canonical([run_id, call_id, fingerprint]).encode()).hexdigest()
-                result = await self._invoke(tool, args, key, event)
+                try:
+                    valid = tool.validate(snapshot(args))
+                except Exception:
+                    event("validation_error")
+                    result = {"ok": False, "error": "validation_error"}
+                else:
+                    if valid is not True:
+                        event("invalid_tool_arguments")
+                        result = {"ok": False, "error": "invalid_arguments"}
+                    else:
+                        # Stable for retries, isolated to this run and call.
+                        key = hashlib.sha256(canonical([run_id, call_id, fingerprint]).encode()).hexdigest()
+                        result = await self._invoke(tool, args, key, event)
             # Cache terminal failures as well: a non-idempotent tool that
             # timed out must not be retriggered by repeated model messages.
             calls[call_id] = fingerprint, result
-            observations.append({"id": call_id, **result})
+            observations.append({"id": call_id, **snapshot(result)})
         event("turn_limit")
         return outcome("turn_limit", self.policy.max_turns)
 
@@ -183,12 +224,12 @@ class Agent:
         for attempt in range(1, self.policy.max_attempts + 1):
             event("tool_attempt", attempt=attempt)
             try:
-                value = await asyncio.wait_for(tool.handler(args, key), self.policy.tool_timeout)
+                value = await asyncio.wait_for(tool.handler(snapshot(args), key), self.policy.tool_timeout)
                 if not isinstance(value, dict):
                     event("invalid_tool_result")
                     return {"ok": False, "error": "invalid_tool_result"}
                 try:
-                    canonical(value)
+                    value = snapshot(value)
                 except (ValueError, TypeError, RecursionError, OverflowError):
                     event("invalid_tool_result")
                     return {"ok": False, "error": "invalid_tool_result"}

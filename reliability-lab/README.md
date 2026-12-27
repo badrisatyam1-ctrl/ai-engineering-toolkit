@@ -26,7 +26,7 @@ The server binds IPv4 loopback only, serves the workbench, and exposes GET /api/
 ~~~bash
 cd reliability-lab
 python agentlab.py                    # 14 JSON scenario records
-python -m unittest -v                 # 42 tests (core, replay/API, mutation harness and report)
+python -m unittest -v                 # 53 tests (core, boundaries, replay/API, mutation harness and report)
 python benchmark.py --repeat 10        # 140 repeated scenario runs
 python mutation_check.py --html mutation-report.html # 6 deliberately broken safeguards and visual evidence
 ~~~
@@ -58,7 +58,7 @@ flowchart LR
     Deadline --> Trace[Redacted telemetry]
 ~~~
 
-The simulator reserves quantities from fictional inventory. It records one result per idempotency key; the effect and receipt are stored together without an intervening await. Every run starts with a unique namespace for its tool-call keys. The agent rejects reused IDs with changed tool names or arguments. Successful and terminal failed calls are both cached to prevent the model from repeating an uncertain side effect.
+The simulator reserves quantities from fictional inventory. It records one result per idempotency key; the effect and receipt are stored together without an intervening await. Every run starts with a unique namespace for its tool-call keys. The agent rejects reused IDs with changed tool names or arguments. Successful and terminal failed calls are both cached to prevent the model from repeating an uncertain side effect. JSON-only snapshots isolate model observations, validators, handler inputs and cached results. This ensures a callback cannot accidentally mutate the arguments associated with a retry key. See [the regression evidence](BOUNDARY_RESULTS.md).
 
 ## Fault matrix
 
@@ -95,6 +95,6 @@ In the demo, completed means the scripted agent reached a final message; **it do
 
 ## Limits and responsible use
 
-This is an educational reliability harness, not a production agent framework. Real deployments need provider-specific adapters and validation, durable transactional idempotency, tenant isolation, persisted session identifiers, total run deadlines, rate limits, admission control, cancellation-aware transports, and monitoring. Non-cooperative async handlers may not honor deadlines. A timed-out non-idempotent action remains unknown until reconciled; the harness does not automatically repeat it. No real payment or inventory API is invoked, and no customer data is present.
+This is an educational reliability harness, not a production agent framework. Callbacks still execute trusted Python code in the same process; snapshots are not a sandbox. Real deployments need provider-specific adapters and validation, durable transactional idempotency, tenant isolation, persisted session identifiers, total run deadlines, rate limits, admission control, cancellation-aware transports, and monitoring. Non-cooperative async handlers may not honor deadlines. A timed-out non-idempotent action remains unknown until reconciled; the harness does not automatically repeat it. No real payment or inventory API is invoked, and no customer data is present.
 
 Built with AI assistance. Verification and limitations are documented so reviewers can reproduce the evidence.
