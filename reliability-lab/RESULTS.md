@@ -1,5 +1,7 @@
 # Local verification report
 
+This is the original Dec 25 benchmark. The current suite has expanded to 42 tests; the newer [mutation verification](MUTATION_RESULTS.md) documents six additional targeted failure probes.
+
 Run date: 2026-12-25. Python 3.12.16. Standard library only; no provider or network calls.
 
 - `unittest`: **22/22 passed** (0.208s observed).

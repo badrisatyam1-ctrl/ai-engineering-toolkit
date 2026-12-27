@@ -1,0 +1,51 @@
+"""Deterministic, standalone visual report of actual mutation results."""
+from __future__ import annotations
+
+from html import escape
+
+
+def render(report: dict) -> str:
+    rows = []
+    for row in report["results"]:
+        status = row["status"]
+        detected = status == "detected"
+        cls = "detected" if detected else "attention"
+        label = "DETECTED" if detected else escape(status.replace("_", " ").upper())
+        actual = escape(row.get("assertion") or row.get("detail") or "No assertion failure recorded.")
+        name = escape(row["mutation"].replace("_", " "))
+        test = escape(row["test"])
+        intent = escape(row.get("intent", "Baseline must pass before a mutation is evaluated."))
+        baseline = "PASS" if status in {"detected", "survived"} else "NOT ESTABLISHED"
+        mutated = "FAIL (assertion)" if detected else ("PASS (survived)" if status == "survived" else "NOT ESTABLISHED")
+        rows.append(f"""<details class="{cls}">
+  <summary><span class="name">{name}</span><span class="status">{label}</span></summary>
+  <div class="inside"><p>{intent}</p>
+    <div class="compare"><div><small>UNMODIFIED TEST</small><strong>{baseline}</strong></div>
+      <div><small>MUTATED TEST</small><strong>{mutated}</strong></div></div>
+    <small>TEST</small><p><code>{test}</code></p>
+    <small>OBSERVED ASSERTION / OUTCOME</small><pre>{actual}</pre>
+  </div></details>""")
+    count = int(report["mutations"])
+    detected = int(report["detected"])
+    status = "All selected mutants detected" if count == detected else "Some probes require attention"
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break the safeguards | AI Engineering Toolkit</title>
+<style>
+:root{{color-scheme:light;--ink:#162519;--muted:#57635a;--line:#dce2dc;--green:#20693d;--paper:#fbfcfa;--red:#a54623}}
+*{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}}
+main{{max-width:940px;margin:auto;padding:64px 28px 76px}}.kicker{{text-transform:uppercase;letter-spacing:.18em;color:var(--muted);font-size:11px;font-weight:700}}
+h1{{font-size:clamp(40px,7vw,76px);line-height:1.04;letter-spacing:-.055em;margin:20px 0 12px}}.lead{{max-width:670px;font-size:19px;color:var(--muted)}}
+.hero{{padding:34px 0;border-bottom:1px solid var(--line);display:flex;gap:24px;align-items:center;flex-wrap:wrap}}.metric{{font-size:clamp(50px,9vw,96px);letter-spacing:-.065em;line-height:1;color:var(--green);font-weight:750}}.metric-label{{max-width:290px}}
+h2{{font-size:24px;letter-spacing:-.035em;margin:38px 0 10px}}details{{border-bottom:1px solid var(--line)}}summary{{cursor:pointer;display:flex;align-items:center;gap:16px;padding:19px 0;list-style:none;justify-content:space-between}}summary::-webkit-details-marker{{display:none}}summary::before{{content:'+';font-size:22px;font-weight:600;color:var(--green)}}details[open] summary::before{{content:'–'}}summary:focus-visible{{outline:3px solid var(--green);outline-offset:4px}}
+.name{{flex:1;font-size:17px;font-weight:650;text-transform:capitalize}}.status{{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--green)}}.attention .status{{color:var(--red)}}.inside{{padding:0 0 24px 32px}}.inside p{{margin:8px 0 14px}}.compare{{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:16px 0}}.compare div{{padding:14px;background:var(--paper)}}small{{font-size:11px;font-weight:750;letter-spacing:.08em;color:var(--muted);display:block}}strong{{display:block;font-size:17px}}code,pre{{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;overflow-wrap:anywhere}}pre{{white-space:pre-wrap;background:#edf2ed;padding:14px;border-left:3px solid var(--green);margin:8px 0}}footer{{border-top:1px solid var(--line);padding-top:22px;margin-top:40px;color:var(--muted);font-size:14px}}a{{color:var(--green)}}@media(max-width:480px){{main{{padding:40px 18px}}.inside{{padding-left:0}}summary{{gap:10px}}.name{{font-size:15px}}.compare div{{padding:10px}}}}
+</style></head><body><main>
+<div class="kicker">AI Engineering Toolkit / Reliability Lab</div>
+<h1>Break the safeguards.<br>Trust the evidence.</h1>
+<p class="lead">A test suite should detect a broken implementation, not just pass the correct one. Six targeted faults were injected into isolated copies of the simulator.</p>
+<section class="hero" aria-label="Mutation summary"><div class="metric">{detected}/{count}</div><div class="metric-label"><strong>{escape(status)}</strong><span>Curated synthetic mutation checks. Not a full mutation score or live-model benchmark.</span></div></section>
+<h2>Inspect the evidence</h2><p>Open each experiment to see the unchanged test, mutated test and captured assertion outcome.</p>
+{''.join(rows)}
+<footer>Generated by <code>python mutation_check.py --html mutation-report.html</code> using actual test subprocess outcomes. No credentials or external services. <a href="https://github.com/tashudev/ai-engineering-toolkit">Source repository</a> · <a href="MUTATION_RESULTS.md">Methodology</a> · <a href="EVALUATION_PROTOCOL.md">Proposed real-model protocol</a></footer>
+</main></body></html>
+"""

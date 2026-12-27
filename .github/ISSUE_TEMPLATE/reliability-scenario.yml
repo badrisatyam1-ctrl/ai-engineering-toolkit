@@ -1,0 +1,25 @@
+name: Reliability scenario
+description: Report a reproducible failure or suggest an invariant to test
+title: "[Scenario] "
+body:
+  - type: textarea
+    id: invariant
+    attributes:
+      label: Expected invariant
+      description: What should remain true despite a fault?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include synthetic inputs, environment, and exact commands. Do not include secrets or private data.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Observed result
+      description: State the actual outcome and distinguish simulated from provider-backed evidence.
+    validations:
+      required: true
