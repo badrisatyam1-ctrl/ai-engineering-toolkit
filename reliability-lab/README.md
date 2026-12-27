@@ -26,12 +26,21 @@ The server binds IPv4 loopback only, serves the workbench, and exposes GET /api/
 ~~~bash
 cd reliability-lab
 python agentlab.py                    # 14 JSON scenario records
-python -m unittest -v                 # 69 tests (core, boundaries, replay/API, mutation harness and local-model pilot)
+python -m unittest -v                 # 78 tests, including local-model pilot and durable recovery
 python benchmark.py --repeat 10        # 140 repeated scenario runs
 python mutation_check.py --html mutation-report.html # 6 deliberately broken safeguards and visual evidence
 ~~~
 
 The demo prints outcomes, handler attempts, committed effects, cancellation observations and structured events. The benchmark checks expected behavior on every iteration before reporting timings; exit status is nonzero on an invariant failure.
+
+## Durable crash recovery
+
+Try [the SQLite adapter and actual subprocess crash experiment](DURABLE_RECOVERY.md).
+[Download the interactive recovery report](durable-recovery.html) and open it in a browser.
+It demonstrates a fictional local reservation is applied once after either rollback or
+commit followed by process exit, using the same caller-owned operation ID. Run
+`python durable_tool.py demo`. This is an independent adapter example, not a
+replacement for the scripted Agent or a distributed exactly-once guarantee.
 
 ## Are the tests sensitive to actual bugs?
 
