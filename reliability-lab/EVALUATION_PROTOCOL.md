@@ -12,7 +12,7 @@ no live-model results are claimed.
 
 ## Current evidence
 
-- 14 deterministic fixture scenarios and 40 automated tests.
+- 14 deterministic fixture scenarios and 42 automated tests.
 - 140 scenario runs (14 × 10) satisfying the configured invariants.
 - Six deliberately broken implementations detected by the existing targeted
   regression assertions. Each was evaluated after verifying that the unchanged

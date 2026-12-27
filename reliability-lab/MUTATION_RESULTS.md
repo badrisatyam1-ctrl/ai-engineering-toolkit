@@ -13,6 +13,6 @@ Run date: 2026-12-27. Python 3.12.16. Offline synthetic simulator.
 | skip_argument_validation | `test_arguments_validated_before_effect` | detected |
 | ignore_retry_budget | `test_transient_retry` | detected |
 
-Reproduce: `python mutation_check.py --json` from this directory.
+Reproduce: `python mutation_check.py --json --html mutation-report.html` from this directory.
 
 This is a curated six-mutation probe, not comprehensive mutation coverage or a real-model benchmark. Mutations execute only in temporary copies. Assertion failures are distinguished from syntax/import failures, timeouts and other harness errors. All existing tests, the 140-run benchmark, and replay artifact comparison were also rerun locally.

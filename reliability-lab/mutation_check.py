@@ -97,6 +97,14 @@ def run() -> dict:
         result, output = run_test(changed, mutation.test)
         status = {"assertion_failed": "detected", "passed": "survived", "harness_error": "harness_error"}[result]
         row = {"mutation": mutation.name, "test": mutation.test, "intent": mutation.intent, "status": status}
+        if status == "detected":
+            # Keep only the deterministic assertion text, not paths, timings,
+            # traceback internals, or unrelated subprocess output.
+            row["assertion"] = next(
+                (line.removeprefix("AssertionError: ").strip()
+                 for line in output.splitlines() if line.startswith("AssertionError: ")),
+                "Selected regression assertion failed.",
+            )
         if status == "harness_error":
             row["detail"] = output
         rows.append(row)
@@ -111,8 +119,12 @@ def run() -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="emit machine-readable evidence")
+    parser.add_argument("--html", type=Path, help="write a self-contained report from this run")
     args = parser.parse_args()
     report = run()
+    if args.html:
+        from mutation_report import render
+        args.html.write_text(render(report), encoding="utf-8")
     if args.json:
         print(json.dumps(report, indent=2))
     else:

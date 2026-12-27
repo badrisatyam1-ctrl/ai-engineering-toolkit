@@ -26,14 +26,16 @@ The server binds IPv4 loopback only, serves the workbench, and exposes GET /api/
 ~~~bash
 cd reliability-lab
 python agentlab.py                    # 14 JSON scenario records
-python -m unittest -v                 # 40 tests (core, replay/API, mutation harness)
+python -m unittest -v                 # 42 tests (core, replay/API, mutation harness and report)
 python benchmark.py --repeat 10        # 140 repeated scenario runs
-python mutation_check.py               # 6 deliberately broken safeguard implementations
+python mutation_check.py --html mutation-report.html # 6 deliberately broken safeguards and visual evidence
 ~~~
 
 The demo prints outcomes, handler attempts, committed effects, cancellation observations and structured events. The benchmark checks expected behavior on every iteration before reporting timings; exit status is nonzero on an invariant failure.
 
 ## Are the tests sensitive to actual bugs?
+
+**[Open the generated mutation evidence report](mutation-report.html)** locally in your browser. It contains the actual captured assertion outcomes, not invented visual statistics.
 
 The [mutation check](MUTATION_RESULTS.md) verifies targeted tests on the unchanged implementation before deliberately breaking safeguards in temporary copies. A syntax error or test harness failure does not count as detecting a bug. The six mutations include disabled deduplication, ignored ID conflicts, unsafe retries, unstable retry keys, skipped validation, and an incorrect retry-budget condition.
 
