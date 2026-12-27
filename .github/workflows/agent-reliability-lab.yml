@@ -33,3 +33,4 @@ jobs:
       - run: python demo.py --export "$RUNNER_TEMP/replay.html"
       - run: cmp replay.html "$RUNNER_TEMP/replay.html"
       - run: python benchmark.py --repeat 10
+      - run: python mutation_check.py --json

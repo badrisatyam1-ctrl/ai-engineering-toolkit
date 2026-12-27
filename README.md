@@ -7,12 +7,35 @@ An agent-ready engineering handbook for choosing the right models, identifying u
 [![Python](https://img.shields.io/badge/Python-recipes-3776AB?logo=python&logoColor=white)](recipes/)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-ecosystem-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/)
 [![AI Agents](https://img.shields.io/badge/AGENTS.md-ready-222222)](AGENTS.md)
+[![Agent Reliability Lab](https://github.com/tashudev/ai-engineering-toolkit/actions/workflows/agent-reliability-lab.yml/badge.svg)](https://github.com/tashudev/ai-engineering-toolkit/actions/workflows/agent-reliability-lab.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **[Quick start](#start-a-new-ai-project-in-60-seconds) · [Feature discovery](FEATURE_DISCOVERY.md) · [Model decisions](MODEL_DECISION.md) · [Recipes](recipes/) · [Library catalog](#hugging-face-engineering-library-map)**
 
 ## Flagship implementation: AI Agent Reliability Lab
 
-**[Explore the working lab](reliability-lab/)** — a dependency-free Python fault-injection harness for tool calling, timeouts, idempotency, retries, protocol validation and recovery. Includes 22 regression tests, 14 scripted scenarios and reproducible local benchmarks.
+What happens when a tool commits a change but its response is lost? A successful AI demo can hide duplicate side effects. The **[Agent Reliability Lab](reliability-lab/)** tests this and other failure modes with reproducible, dependency-free Python experiments.
+
+| Evidence | What it demonstrates |
+| --- | --- |
+| 14 deterministic scenarios | Fault injection, timeouts, conflicting call IDs, validation and bounded retries |
+| 40 automated tests | Behavior and replay regression coverage |
+| 140 repeated scenario runs | Every configured synthetic invariant met |
+| 6/6 selected mutations detected | Tests catch deliberately broken orchestration safeguards |
+
+These are **synthetic local results**, not claims about model accuracy or production throughput. Run the suite yourself:
+
+```sh
+git clone https://github.com/tashudev/ai-engineering-toolkit.git
+cd ai-engineering-toolkit/reliability-lab
+python -m unittest -v
+python benchmark.py --repeat 10
+python mutation_check.py
+```
+
+[Interactive Incident Workbench](reliability-lab/README.md#interactive-incident-workbench) · [Mutation evidence](reliability-lab/MUTATION_RESULTS.md) · [Research protocol](reliability-lab/EVALUATION_PROTOCOL.md) · [Contribute a scenario](CONTRIBUTING.md)
+
+The next research phase will evaluate actual model/tool-calling behavior against the same invariant oracle under a controlled budget. Live-provider experiments are planned, not yet measured.
 
 ## Interview notebooks (separate repository)
 
@@ -239,3 +262,8 @@ For each new project: choose task → search model → check model card and lice
 ## Contributing
 
 Useful contributions include task recipes, reproducible model comparisons, evaluation cases and clearer explanations. Cite official sources, disclose what you tested, and keep changes focused. Do not submit model weights, secrets or private datasets.
+
+
+## License
+
+Original project materials: [MIT](LICENSE). See [third-party resource notices](THIRD_PARTY_NOTICES.md).
