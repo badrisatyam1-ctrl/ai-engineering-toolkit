@@ -23,7 +23,7 @@ No real inventory, API keys, model calls or paid service are involved.
 | What is verified | Evidence |
 | --- | --- |
 | 14 fault scenarios | [Fault matrix](reliability-lab/README.md#fault-matrix) |
-| 78 automated tests | [Hosted CI](https://github.com/tashudev/ai-engineering-toolkit/actions/workflows/agent-reliability-lab.yml) |
+| 84 automated tests | [Hosted CI](https://github.com/tashudev/ai-engineering-toolkit/actions/workflows/agent-reliability-lab.yml) |
 | 140 repeated synthetic scenario runs | [Local benchmark](reliability-lab/RESULTS.md) |
 | 11 boundary regression tests | [Trust-boundary hardening](reliability-lab/BOUNDARY_RESULTS.md) |
 | 6/6 selected broken safeguards detected | [Mutation verification](reliability-lab/MUTATION_RESULTS.md) |
@@ -46,11 +46,43 @@ python durable_tool.py demo
 
 ## Try it in under a minute
 
-Requires Python 3.11+. No package installation for the reliability lab.
+Requires Python 3.11+. No packages, API keys, accounts, GPU or paid services.
 
 ```sh
 git clone https://github.com/tashudev/ai-engineering-toolkit.git
 cd ai-engineering-toolkit/reliability-lab
+python quickcheck.py
+```
+
+The first check runs the real lost-acknowledgment fixture and compares the
+expected and committed state. One verified output (excerpt):
+
+```text
+PASS lost_ack
+  ok Handler attempts: expected=2; observed=2
+  ok Committed effects: expected=1; observed=1
+1/1 scenarios passed
+```
+
+Use the same command to explore the fault relevant to your own agent:
+
+| If your agent needs to handle… | Try this offline example |
+| --- | --- |
+| A tool succeeded but its reply never returned | `python quickcheck.py --scenario lost_ack` |
+| A state-changing action cannot safely be retried | `python quickcheck.py --scenario unsafe_lost_ack` |
+| An action ID is reused with different arguments | `python quickcheck.py --scenario conflict` |
+| A tool stalls and must not retry indefinitely | `python quickcheck.py --scenario tool_timeout` |
+
+`--list` lists all scenario names. Repeat `--scenario` to select more than one,
+or run `python quickcheck.py --all --json` for machine-readable expected vs
+observed evidence. The CLI exits nonzero if an invariant fails, and its
+success means the **synthetic invariant held**, not that an external service
+or model is reliable. Use these fixtures as reference regression patterns;
+they do not automatically test your own deployment.
+
+### Inspect deeper evidence
+
+```sh
 python -m unittest -v
 python benchmark.py --repeat 10
 python mutation_check.py --html mutation-report.html
@@ -123,7 +155,7 @@ for official references and task recipes.
 
 Have a concrete failure case or a missing invariant? Open a reproducible
 scenario with synthetic inputs using the repository's issue template, or submit
-a focused regression test. [Contributor guide](CONTRIBUTING.md).
+a focused regression test. [Contributor guide and concrete starter tasks](CONTRIBUTING.md#starter-contributions).
 
 [MIT License](LICENSE) applies to original current project materials. Linked
 resources and dependencies retain their own terms: [third-party notices](THIRD_PARTY_NOTICES.md).
