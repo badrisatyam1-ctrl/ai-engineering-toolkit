@@ -1,0 +1,61 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.0",
+  "entity": {
+    "type": "individual",
+    "role": "maintainer",
+    "name": "Harshit Shah",
+    "email": "harshit840hs@gmail.com",
+    "description": "B.Tech Computer Science student at Noida International University, India, and maintainer of a small MIT-licensed AI engineering toolkit. I contribute to open-source software, including the merged TideRT Chroma RAG backend PR #534 and credited Anarlog Gemini transcription work (#9308). I am seeking part-time maintenance support alongside my studies, not funding for a commercial product. I disclose AI assistance in development and verification.",
+    "webpageUrl": {
+      "url": "https://github.com/tashudev"
+    }
+  },
+  "projects": [
+    {
+      "guid": "ai-engineering-toolkit",
+      "name": "AI Engineering Toolkit",
+      "description": "An existing MIT-licensed developer toolkit for reproducible AI-agent reliability experiments. Its v0.1.0 experimental release includes a dependency-free Python effect-contract library, command-line checks, 14 fault scenarios, 99 automated tests and passing hosted Python 3.11/3.12 CI, with a clean-wheel install and separate SQLite consumer proof. The controlled negative example reproduces a duplicated committed effect despite identical receipts; the corrected consumer passes. These are synthetic/local results, not production guarantees or evidence of widespread adoption. The next step is to extend the lab into a small, reusable evaluation suite for real model-backed developer workflows, while keeping all fixtures and code public. Evidence: https://github.com/tashudev/ai-engineering-toolkit/releases/tag/v0.1.0",
+      "webpageUrl": {
+        "url": "https://github.com/tashudev/ai-engineering-toolkit"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/tashudev/ai-engineering-toolkit"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "developer-tools",
+        "ai",
+        "python",
+        "testing",
+        "reliability",
+        "reproducibility"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank-transfer",
+        "type": "bank",
+        "description": "Grant disbursement by bank transfer through the funder's verified paperwork process; account details provided privately only after approval."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "part-time-maintenance",
+        "status": "active",
+        "name": "12-week open-source reliability maintenance pilot",
+        "description": "One-time INR 36,000 maintainer stipend for an estimated 72 hours of part-time work over 12 weeks (6 hours/week, INR 500/hour). No paid infrastructure or API budget requested; use local models or authorised grant-funded access and synthetic data only. Milestone 1 (weeks 1-4; 24 hours): document a provider-neutral evaluation interface and deliver at least 30 versioned synthetic tool-call cases with expected invariants, runnable baseline and schema validation. Milestone 2 (weeks 5-8; 24 hours): implement and test two model adapters using locally available or authorised no-cost access, bounded calls, redacted evidence, and controlled fault/retry comparisons; publish limitations and reproduction commands. Milestone 3 (weeks 9-12; 24 hours): publish the improved MIT-licensed toolkit release, CI regression suite, reproducible evaluation report and contributor onboarding guide; invite independent feedback, document any responses accurately, and publish a written FOSS community update. Each milestone will be tracked publicly with evidence; no promise of external adoption. If a provider becomes unavailable, retain offline fixtures and report the limitation. The requested amount covers maintainer time only. Agree on the schedule and disbursement with the funder before beginning funded work.",
+        "amount": 36000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "bank-transfer"
+        ]
+      }
+    ]
+  }
+}
