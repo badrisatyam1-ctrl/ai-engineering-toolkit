@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tashudev-agent-effects"
+dynamic = ["version"]
+description = "Dependency-free local tool effect contracts for reproducible agent reliability tests"
+readme = "reliability-lab/EFFECT_CONTRACT.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Harshit Shah"}]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/tashudev/ai-engineering-toolkit"
+Issues = "https://github.com/tashudev/ai-engineering-toolkit/issues"
+
+[project.scripts]
+agent-effect-check = "agent_effects.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "reliability-lab"}
+packages = ["agent_effects"]
+
+[tool.setuptools.dynamic]
+version = {attr = "agent_effects.__version__"}

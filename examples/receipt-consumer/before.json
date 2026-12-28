@@ -1,0 +1,51 @@
+{
+  "cases": [
+    {
+      "case": "shipment_retry",
+      "expected_steps": 3,
+      "lifecycle": "ok",
+      "passed": false,
+      "steps": [
+        {
+          "checks": {
+            "expected_receipt": true,
+            "outcome": true,
+            "state": true
+          },
+          "expected_outcome": "return",
+          "observed_outcome": "return",
+          "passed": true,
+          "step": "first"
+        },
+        {
+          "checks": {
+            "outcome": true,
+            "same_receipt": true,
+            "state": false
+          },
+          "expected_outcome": "return",
+          "observed_outcome": "return",
+          "passed": false,
+          "step": "retry"
+        },
+        {
+          "checks": {
+            "outcome": true,
+            "state": false
+          },
+          "expected_outcome": "conflict",
+          "observed_outcome": "conflict",
+          "passed": false,
+          "step": "changed"
+        }
+      ]
+    }
+  ],
+  "cases_passed": 0,
+  "cases_total": 1,
+  "passed": false,
+  "schema_version": 1,
+  "scope": "operator-supplied synthetic local adapter and independent state observer",
+  "steps_passed": 1,
+  "steps_total": 3
+}

@@ -67,6 +67,10 @@ def run_test(source: str, test: str) -> tuple[str, str]:
         folder = Path(tmp)
         (folder / "agentlab.py").write_text(source, encoding="utf-8")
         shutil.copy2(HERE / "test_agentlab.py", folder / "test_agentlab.py")
+        # The simulator now shares strict JSON normalization with the installed
+        # package. Copy its trusted source into the isolated mutation directory.
+        shutil.copytree(HERE / "agent_effects", folder / "agent_effects",
+                        ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONPATH="")
         try:
             result = subprocess.run(

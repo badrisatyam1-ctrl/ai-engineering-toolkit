@@ -26,7 +26,7 @@ The server binds IPv4 loopback only, serves the workbench, and exposes GET /api/
 ~~~bash
 cd reliability-lab
 python agentlab.py                    # 14 JSON scenario records
-python -m unittest -v                 # 87 tests, including model, recovery and adapter contract checks
+python -m unittest -v                 # 99 tests, including model, recovery, quickcheck and adapter contract checks
 python benchmark.py --repeat 10        # 140 repeated scenario runs
 python mutation_check.py --html mutation-report.html # 6 deliberately broken safeguards and visual evidence
 ~~~

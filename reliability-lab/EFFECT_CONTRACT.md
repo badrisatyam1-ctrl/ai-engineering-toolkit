@@ -3,7 +3,7 @@
 A tool must not be considered correct just because its returned receipt looks
 right. An external developer should be able to check their adapter without
 rewriting this lab's inventory runner or making an LLM request. The
-`effect_contract.py` library accepts explicit synthetic cases, a fresh adapter
+`agent_effects` package (legacy `effect_contract.py` import remains supported) accepts explicit synthetic cases, a fresh adapter
 factory per case, and a caller-supplied state observer. It checks both the
 response and observed state after **every** step, including a rejected or
 failed action.
@@ -47,12 +47,16 @@ specific failure a receipt comparison alone would miss.
 
 ## Define your own synthetic contract
 
+The package can be built and installed independently of the lab. See the
+[local installation instructions](../README.md#install-the-experimental-v010-effect-contract-package)
+and [separate wheel-based consumer](../examples/receipt-consumer/README.md).
+
 The following complete example uses the real SQLite fixture, but the
 contract runner does not depend on its storage implementation:
 
 ```python
 from contract_example import sqlite_factory
-from effect_contract import Case, Step, run_contract
+from agent_effects import Case, Step, run_contract
 
 cases = (
     Case("reservation_retry", (
