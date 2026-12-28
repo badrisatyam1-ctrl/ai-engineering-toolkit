@@ -23,13 +23,35 @@ No real inventory, API keys, model calls or paid service are involved.
 | What is verified | Evidence |
 | --- | --- |
 | 14 fault scenarios | [Fault matrix](reliability-lab/README.md#fault-matrix) |
-| 84 automated tests | [Hosted CI](https://github.com/tashudev/ai-engineering-toolkit/actions/workflows/agent-reliability-lab.yml) |
+| 99 automated tests | [Hosted CI](https://github.com/tashudev/ai-engineering-toolkit/actions/workflows/agent-reliability-lab.yml) |
 | 140 repeated synthetic scenario runs | [Local benchmark](reliability-lab/RESULTS.md) |
 | 11 boundary regression tests | [Trust-boundary hardening](reliability-lab/BOUNDARY_RESULTS.md) |
 | 6/6 selected broken safeguards detected | [Mutation verification](reliability-lab/MUTATION_RESULTS.md) |
 
 These are **controlled synthetic experiments**, not LLM accuracy, real-user
 usage, comprehensive mutation coverage, or production reliability claims.
+
+## Install the experimental v0.1.0 effect-contract package
+
+Python 3.11+, no runtime dependencies. Build and install a local wheel from
+this repository; the package is not published to PyPI.
+
+```sh
+python -m venv .venv
+# Activate this environment (source .venv/bin/activate, or the platform equivalent).
+python -m pip install .
+agent-effect-check --version
+agent-effect-check demo
+agent-effect-check demo --negative-control  # deliberately fails with exit 1
+```
+
+Use `from agent_effects import Case, Step, run_contract` to write checks
+for your own trusted, disposable local adapter. The CLI demonstration is
+synthetic. The [complete separate consumer](examples/receipt-consumer/README.md)
+uses a different SQLite shipment service and the installed wheel, detects a
+duplicate effect despite an identical response, and passes after the fix.
+[API reference](reliability-lab/EFFECT_CONTRACT.md) ·
+[Version notes](RELEASE_NOTES.md).
 
 ## New: durable tool-call recovery
 
@@ -117,6 +139,25 @@ The trusted approval is supplied independently by the synthetic fixture;
 this is not a claim that the model inferred intent correctly. Re-score and
 regenerate both results locally, without the model. Small one-step pilot,
 not a benchmark leaderboard or production guarantee.
+
+## Bring your own local tool adapter
+
+[Reusable effect contract](reliability-lab/EFFECT_CONTRACT.md): bind a trusted
+disposable adapter and an independent state observer to your own synthetic
+cases. Compare real state after each action, not just a plausible receipt.
+
+```sh
+cd reliability-lab
+python contract_example.py
+```
+
+The real SQLite reference passes four cases (11 steps). A deliberately faulty
+adapter returns the original receipt while committing an additional operation;
+the independent state check detects both failing replay steps.
+[Reference report](reliability-lab/contract-reference.json) ·
+[Negative-control report](reliability-lab/contract-negative.json).
+This is a reusable local test pattern, not production certification, remote
+MCP conformance, or an external-model benchmark.
 
 ## Research direction
 

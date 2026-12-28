@@ -1,9 +1,16 @@
 """Test the mutation runner's evidence boundary without altering live code."""
 import unittest
+from pathlib import Path
 from mutation_check import Mutation, classify, mutate
 
 
 class MutationHarnessTests(unittest.TestCase):
+    def test_isolated_baseline_can_import_shared_package(self):
+        from mutation_check import run_test
+        source = (Path(__file__).parent / "agentlab.py").read_text()
+        status, output = run_test(source, "test_duplicate_call_uses_cache")
+        self.assertEqual(status, "passed", output)
+
     def test_exact_anchor(self):
         change = Mutation("x", "x = 1", "x = 2", "test_x", "example")
         self.assertEqual(mutate("x = 1", change), "x = 2")

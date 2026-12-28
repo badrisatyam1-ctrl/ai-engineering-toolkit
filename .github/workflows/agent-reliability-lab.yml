@@ -38,3 +38,41 @@ jobs:
       - run: python local_model_eval.py --verify-report local-model-pilot.json
       - run: python authorization_replay.py local-model-pilot.json --out "$RUNNER_TEMP/authorization-replay.json"
       - run: cmp authorization-replay.json "$RUNNER_TEMP/authorization-replay.json"
+      - run: python contract_example.py > "$RUNNER_TEMP/contract-reference.json"
+      - run: cmp contract-reference.json "$RUNNER_TEMP/contract-reference.json"
+      - run: |
+          if python contract_example.py --negative-control > "$RUNNER_TEMP/contract-negative.json"; then
+            echo "Negative control unexpectedly passed"
+            exit 1
+          else
+            test "$?" -eq 1
+          fi
+      - run: cmp contract-negative.json "$RUNNER_TEMP/contract-negative.json"
+      - name: Build and smoke-test installed wheel with a separate consumer
+        working-directory: .
+        run: |
+          python -m pip wheel --no-deps . -w "$RUNNER_TEMP/effects-wheel"
+          python -m venv "$RUNNER_TEMP/effects-venv"
+          py="$RUNNER_TEMP/effects-venv/bin/python"
+          cli="$RUNNER_TEMP/effects-venv/bin/agent-effect-check"
+          "$py" -m pip install --no-index --no-deps "$RUNNER_TEMP/effects-wheel/"*.whl
+          test "$("$cli" --version)" = 0.1.0
+          "$cli" demo > "$RUNNER_TEMP/effects-demo.json"
+          if "$cli" demo --negative-control > "$RUNNER_TEMP/effects-demo-negative.json"; then
+            echo "Packaged negative control unexpectedly passed"
+            exit 1
+          else
+            test "$?" -eq 1
+          fi
+          cp -R examples/receipt-consumer "$RUNNER_TEMP/effects-consumer"
+          cd "$RUNNER_TEMP/effects-consumer"
+          "$py" -c 'import agent_effects; assert "site-packages" in agent_effects.__file__'
+          if "$py" check_receipt_service.py --buggy > "$RUNNER_TEMP/consumer-before.json"; then
+            echo "Defective consumer unexpectedly passed"
+            exit 1
+          else
+            test "$?" -eq 1
+          fi
+          "$py" check_receipt_service.py > "$RUNNER_TEMP/consumer-after.json"
+          cmp before.json "$RUNNER_TEMP/consumer-before.json"
+          cmp after.json "$RUNNER_TEMP/consumer-after.json"

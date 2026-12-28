@@ -14,6 +14,8 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Any, Awaitable, Callable
 
+from agent_effects._json import canonical
+
 Json = dict[str, Any]
 Handler = Callable[[Json, str], Awaitable[Json]]
 Validator = Callable[[Json], bool]
@@ -26,31 +28,6 @@ class ProtocolError(ValueError):
 
 class TransientError(RuntimeError):
     """Only this explicit transient error and deadlines are retryable."""
-
-
-def _validate_json(value: Any) -> None:
-    """Reject Python-only values before canonicalization can silently coerce them."""
-    kind = type(value)
-    if value is None or kind in (str, bool, int):
-        return
-    if kind is float and math.isfinite(value):
-        return
-    if kind is list:
-        for item in value:
-            _validate_json(item)
-        return
-    if kind is dict:
-        for key, item in value.items():
-            if type(key) is not str:
-                raise ValueError("JSON object keys must be strings")
-            _validate_json(item)
-        return
-    raise ValueError("not a JSON value")
-
-
-def canonical(value: Any) -> str:
-    _validate_json(value)
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
 def snapshot(value: Any) -> Any:
