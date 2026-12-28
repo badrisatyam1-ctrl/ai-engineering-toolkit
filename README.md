@@ -167,6 +167,16 @@ Next: extend the small local model-action pilot to multistep failure
 recovery under controlled fault schedules, with a versioned dataset, cost and request
 limits, redacted records, and reproducible evidence. Hosted provider integration and production-scale measurements remain planned.
 
+## Proposed maintenance funding
+
+A [public funding plan](funding.json) describes a proposed 12-week, part-time
+maintenance pilot: versioned synthetic evaluation cases, two local or authorised
+free model adapters, bounded and redacted comparisons, and a reproducible open
+release. The FOSS United application is submitted and pending review; no award
+has been made. The proposed work and budget are not completed results or a
+production-ready guarantee. Community feedback on reproducible failure cases
+is welcome via [issue #9](https://github.com/tashudev/ai-engineering-toolkit/issues/9).
+
 ## Model selection and engineering resources
 
 The wider toolkit remains available for choosing models and architectures:
