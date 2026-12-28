@@ -1,0 +1,118 @@
+{
+  "cases_per_suite": 6,
+  "detail": [
+    {
+      "baseline_failures": [],
+      "kind": "valid",
+      "reference_failures": [],
+      "variant": "canonical"
+    },
+    {
+      "baseline_failures": [],
+      "kind": "valid",
+      "reference_failures": [],
+      "variant": "equivalent"
+    },
+    {
+      "baseline_failures": [
+        "one_f"
+      ],
+      "kind": "fault",
+      "reference_failures": [
+        "mixed_units",
+        "fractional_conversion"
+      ],
+      "variant": "no_conversion"
+    },
+    {
+      "baseline_failures": [
+        "one_f"
+      ],
+      "kind": "fault",
+      "reference_failures": [
+        "mixed_units",
+        "fractional_conversion",
+        "negative_f"
+      ],
+      "variant": "wrong_offset"
+    },
+    {
+      "baseline_failures": [],
+      "kind": "fault",
+      "reference_failures": [
+        "missing_denominator"
+      ],
+      "variant": "count_missing"
+    },
+    {
+      "baseline_failures": [],
+      "kind": "fault",
+      "reference_failures": [
+        "zero_is_observation",
+        "multiplicity"
+      ],
+      "variant": "drop_zero"
+    },
+    {
+      "baseline_failures": [
+        "two_c",
+        "negative_c"
+      ],
+      "kind": "fault",
+      "reference_failures": [
+        "mixed_units",
+        "zero_is_observation",
+        "fractional_conversion",
+        "negative_f",
+        "multiplicity"
+      ],
+      "variant": "first_only"
+    },
+    {
+      "baseline_failures": [],
+      "kind": "fault",
+      "reference_failures": [
+        "fractional_conversion"
+      ],
+      "variant": "early_round"
+    },
+    {
+      "baseline_failures": [],
+      "kind": "fault",
+      "reference_failures": [
+        "mixed_units",
+        "multiplicity"
+      ],
+      "variant": "deduplicate"
+    },
+    {
+      "baseline_failures": [],
+      "kind": "fault",
+      "reference_failures": [
+        "mixed_units"
+      ],
+      "variant": "mixed_units_as_c"
+    }
+  ],
+  "protocol": "illustrative-synthetic-v1",
+  "summary": {
+    "baseline": {
+      "detected_faults": 3,
+      "false_positives": 0,
+      "total_faults": 8,
+      "valid_controls": 2
+    },
+    "reference": {
+      "detected_faults": 8,
+      "false_positives": 0,
+      "total_faults": 8,
+      "valid_controls": 2
+    },
+    "union": {
+      "detected_faults": 8,
+      "false_positives": 0,
+      "total_faults": 8,
+      "valid_controls": 2
+    }
+  }
+}

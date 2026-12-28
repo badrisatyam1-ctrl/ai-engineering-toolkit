@@ -48,6 +48,11 @@ jobs:
             test "$?" -eq 1
           fi
       - run: cmp contract-negative.json "$RUNNER_TEMP/contract-negative.json"
+      - name: Reproduce research-software validation pilot
+        working-directory: examples/research-software-validation
+        run: |
+          python -m unittest -v
+          python pilot.py --check
       - name: Build and smoke-test installed wheel with a separate consumer
         working-directory: .
         run: |
