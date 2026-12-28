@@ -31,6 +31,10 @@ No real inventory, API keys, model calls or paid service are involved.
 These are **controlled synthetic experiments**, not LLM accuracy, real-user
 usage, comprehensive mutation coverage, or production reliability claims.
 
+## Research-software validation pilot
+
+A [reproducible scientific-data example](examples/research-software-validation/README.md) compares a conventional example suite with contract-focused checks on eight selected temperature-processing faults and two valid controls. Both case sets use six examples. This is an illustrative, jointly designed synthetic pilot, not a model benchmark or evidence of real-world scientific correctness.
+
 ## Install the experimental v0.1.0 effect-contract package
 
 Python 3.11+, no runtime dependencies. Build and install a local wheel from
