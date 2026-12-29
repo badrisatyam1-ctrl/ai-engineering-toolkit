@@ -6,9 +6,13 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](reliability-lab/)
 
-A collection of practical AI engineering tools with a flagship, dependency-free
-**agent reliability lab**: reproducible fault-injection scenarios, a test oracle,
-targeted mutation checks, and an interactive incident workbench.
+An open-source Python toolkit for **AI agent testing, tool-call reliability, and
+reproducible evaluations**. Its dependency-free agent reliability lab covers
+fault injection, retries and idempotency, SQLite crash recovery, independent
+state verification, targeted mutation checks, and an interactive incident
+workbench. Start with the offline quickcheck; no account or paid API is needed.
+
+Maintained by [Harshit Shah (@tashudev)](https://github.com/tashudev) · [engineering portfolio](https://harshitshah.dev/).
 
 ## The smallest useful experiment
 
