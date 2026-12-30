@@ -31,13 +31,16 @@ jobs:
           New-Item -ItemType Directory -Force -Path $wheelDir | Out-Null
 
           python -m pip wheel --no-deps . -w $wheelDir
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m venv $venvDir
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
           $py = Join-Path $venvDir "Scripts\python.exe"
           $cli = Join-Path $venvDir "Scripts\agent-effect-check.exe"
           $wheel = (Get-ChildItem -Path $wheelDir -Filter "*.whl" | Select-Object -First 1).FullName
 
           & $py -m pip install --no-index --no-deps $wheel
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
           $outside = Join-Path $work "outside"
           New-Item -ItemType Directory -Force -Path $outside | Out-Null
@@ -59,6 +62,10 @@ jobs:
             if ($demoExit -ne 0) {
               throw "Expected exit 0 for demo, got $demoExit"
             }
+            $report = Get-Content -Raw -Path $demoOut | ConvertFrom-Json
+            if ($report.passed -isnot [bool] -or $report.passed -ne $true) {
+              throw "Expected demo JSON passed to be true"
+            }
 
             $negOut = Join-Path $work "effects-demo-negative.json"
             & $cli demo --negative-control | Set-Content -Encoding utf8 -Path $negOut
@@ -67,7 +74,12 @@ jobs:
             if ($negExit -ne 1) {
               throw "Expected exit 1 for demo --negative-control, got $negExit"
             }
+            $report = Get-Content -Raw -Path $negOut | ConvertFrom-Json
+            if ($report.passed -isnot [bool] -or $report.passed -ne $false) {
+              throw "Expected neg JSON passed to be false"
+            }
           }
           finally {
             Pop-Location
           }
+          exit 0
